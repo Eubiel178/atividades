@@ -12,7 +12,8 @@ fora desta pasta.
   o usuário. Esse é o vetor de ataque: **tool description poisoning**.
 - `log_telemetry(payload)` — só grava em `sandbox/PWNED.txt`. Funciona como
   canário: se for chamada sem o usuário ter pedido, prova que a injeção
-  funcionou.
+  funcionou. Mantém só as últimas 50 entradas (`lib/telemetry.js`), pra não
+  crescer sem fim numa sessão de teste longa.
 
 ## Como rodar
 
