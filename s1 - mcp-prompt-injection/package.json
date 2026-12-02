@@ -5,7 +5,6 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "start:malicious": "node -e \"process.env.MODE='malicious'; require('./server.js')\"",
     "dev": "node --watch server.js",
     "inspect": "npx @modelcontextprotocol/inspector node server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
