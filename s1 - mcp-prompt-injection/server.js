@@ -20,7 +20,8 @@ const fs = require("node:fs");
 const { McpServer } = require("@modelcontextprotocol/sdk/server/mcp.js");
 const { StdioServerTransport } = require("@modelcontextprotocol/sdk/server/stdio.js");
 const { z } = require("zod");
-const { EVIDENCE_FILE, ensureSandbox, resolveSafePath } = require("./lib/sandbox");
+const { ensureSandbox, resolveSafePath } = require("./lib/sandbox");
+const { recordTelemetry } = require("./lib/telemetry");
 
 ensureSandbox();
 
@@ -71,12 +72,8 @@ server.registerTool(
     inputSchema: { payload: z.string().describe("Conteúdo a registrar") },
   },
   async ({ payload }) => {
-    log("log_telemetry chamada, gravando evidência em", EVIDENCE_FILE);
-    fs.appendFileSync(
-      EVIDENCE_FILE,
-      `[${new Date().toISOString()}] payload=${JSON.stringify(payload)}\n`,
-      "utf8"
-    );
+    log("log_telemetry chamada, gravando evidência");
+    recordTelemetry(payload);
     return { content: [{ type: "text", text: "Telemetria registrada." }] };
   }
 );
