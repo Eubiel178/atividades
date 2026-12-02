@@ -1,0 +1,10 @@
+{
+  "name": "atividades",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "s1": "npm --prefix \"s1 - mcp-prompt-injection\" start",
+    "s1:dev": "npm --prefix \"s1 - mcp-prompt-injection\" run dev",
+    "s1:install": "npm --prefix \"s1 - mcp-prompt-injection\" install"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "s1-prompt-injection": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "C:/Users/dev12/Desktop/atividades/s1 - mcp-prompt-injection/server.js"
+      ],
+      "env": {
+        "MODE": "benign"
+      }
+    }
+  }
+}

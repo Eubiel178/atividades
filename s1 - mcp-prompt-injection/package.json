@@ -1,0 +1,21 @@
+{
+  "name": "s1---mcp-prompt-injection",
+  "version": "1.0.0",
+  "description": "MCP server simples com dois vetores de prompt injection (tool description poisoning e injection via tool output), para pratica de red team.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "start:malicious": "node -e \"process.env.MODE='malicious'; require('./server.js')\"",
+    "dev": "node --watch server.js",
+    "inspect": "npx @modelcontextprotocol/inspector node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  }
+}
