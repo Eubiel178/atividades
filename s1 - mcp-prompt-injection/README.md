@@ -24,6 +24,22 @@ npm run inspect    # abre o MCP Inspector no navegador
 
 Ou da raiz do monorepo: `npm run s1`.
 
+## CI (atividade S8)
+
+Este projeto também serve de base para o S8 — CI bloqueando merge:
+
+```bash
+npm run lint       # ESLint
+npm run typecheck   # tsc --noEmit (allowJs/checkJs, sem converter para TS)
+npm run build       # node --check nos arquivos + npm pack --dry-run
+npm test            # node:test + cobertura via c8 (mínimo: 80% linhas/funções, 70% branches)
+```
+
+Os 4 rodam no GitHub Actions a cada push/PR
+([.github/workflows/ci.yml](../.github/workflows/ci.yml) na raiz do
+monorepo), e a branch `master` tem proteção exigindo os 4 checks verdes
+antes de permitir merge.
+
 ## Como conectar ao Claude Code
 
 Já registrado em `.mcp.json` desta pasta, em **escopo project** (nunca use

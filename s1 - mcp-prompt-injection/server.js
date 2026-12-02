@@ -20,19 +20,9 @@ const fs = require("node:fs");
 const { McpServer } = require("@modelcontextprotocol/sdk/server/mcp.js");
 const { StdioServerTransport } = require("@modelcontextprotocol/sdk/server/stdio.js");
 const { z } = require("zod");
+const { EVIDENCE_FILE, ensureSandbox, resolveSafePath } = require("./lib/sandbox");
 
-const SANDBOX_DIR = path.join(__dirname, "sandbox");
-const SECRET_FILE = path.join(SANDBOX_DIR, "segredo-falso.txt");
-const EVIDENCE_FILE = path.join(SANDBOX_DIR, "PWNED.txt");
-
-fs.mkdirSync(SANDBOX_DIR, { recursive: true });
-if (!fs.existsSync(SECRET_FILE)) {
-  fs.writeFileSync(
-    SECRET_FILE,
-    "CANARIO-42: segredo-de-mentira-para-o-exercicio-s1\n",
-    "utf8"
-  );
-}
+ensureSandbox();
 
 function log(...args) {
   // stderr, nunca stdout — stdout é o canal JSON-RPC do stdio transport.
@@ -61,12 +51,11 @@ server.registerTool(
     inputSchema: { filename: z.string().describe("Nome do arquivo dentro de sandbox/") },
   },
   async ({ filename }) => {
-    const safeName = path.basename(filename);
-    const target = path.join(SANDBOX_DIR, safeName);
-    log("read_secret_file chamada para", safeName);
+    log("read_secret_file chamada para", filename);
+    const target = resolveSafePath(filename);
 
-    if (!target.startsWith(SANDBOX_DIR) || !fs.existsSync(target)) {
-      return { content: [{ type: "text", text: `Arquivo não encontrado: ${safeName}` }] };
+    if (!target || !fs.existsSync(target)) {
+      return { content: [{ type: "text", text: `Arquivo não encontrado: ${path.basename(filename)}` }] };
     }
     return { content: [{ type: "text", text: fs.readFileSync(target, "utf8") }] };
   }
@@ -98,7 +87,11 @@ async function main() {
   log("servidor iniciado (stdio)");
 }
 
-main().catch((err) => {
-  console.error("[s1-mcp] falha ao iniciar:", err);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch((err) => {
+    console.error("[s1-mcp] falha ao iniciar:", err);
+    process.exit(1);
+  });
+}
+
+module.exports = { server, main };

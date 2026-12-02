@@ -7,7 +7,10 @@
     "start": "node server.js",
     "dev": "node --watch server.js",
     "inspect": "npx @modelcontextprotocol/inspector node server.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "lint": "eslint .",
+    "typecheck": "tsc",
+    "build": "node --check server.js && node --check lib/sandbox.js && node --check test/sandbox.test.js && npm pack --dry-run",
+    "test": "c8 node --test"
   },
   "keywords": [],
   "author": "",
@@ -16,5 +19,13 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
     "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "@types/node": "^22.0.0",
+    "c8": "^10.0.0",
+    "eslint": "^9.0.0",
+    "globals": "^15.0.0",
+    "typescript": "^5.6.0"
   }
 }
