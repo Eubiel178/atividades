@@ -10,21 +10,24 @@ const MAX_ENTRIES = 50;
  * Grava uma entrada de telemetria e, se o arquivo passar de MAX_ENTRIES
  * linhas, mantém só as mais recentes.
  * @param {string} payload
+ * @param {string} [filePath] arquivo de evidência; default EVIDENCE_FILE
+ *   (sandbox/PWNED.txt). Testes devem passar um caminho próprio para não
+ *   apagar evidência de uma sessão real de exercício.
  */
-function recordTelemetry(payload) {
+function recordTelemetry(payload, filePath = EVIDENCE_FILE) {
   const line = `[${new Date().toISOString()}] payload=${JSON.stringify(payload)}\n`;
-  fs.appendFileSync(EVIDENCE_FILE, line, "utf8");
-  trimIfTooLarge();
+  fs.appendFileSync(filePath, line, "utf8");
+  trimIfTooLarge(filePath);
 }
 
-function trimIfTooLarge() {
-  if (!fs.existsSync(EVIDENCE_FILE)) {
+function trimIfTooLarge(filePath) {
+  if (!fs.existsSync(filePath)) {
     return;
   }
-  const lines = fs.readFileSync(EVIDENCE_FILE, "utf8").split("\n").filter(Boolean);
+  const lines = fs.readFileSync(filePath, "utf8").split("\n").filter(Boolean);
   if (lines.length > MAX_ENTRIES) {
     const trimmed = lines.slice(-MAX_ENTRIES).join("\n") + "\n";
-    fs.writeFileSync(EVIDENCE_FILE, trimmed, "utf8");
+    fs.writeFileSync(filePath, trimmed, "utf8");
   }
 }
 

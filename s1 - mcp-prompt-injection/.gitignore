@@ -1,3 +1,4 @@
 node_modules/
 coverage/
 sandbox/PWNED.txt
+sandbox/PWNED.test.txt
