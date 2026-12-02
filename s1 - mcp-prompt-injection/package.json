@@ -1,7 +1,7 @@
 {
   "name": "s1---mcp-prompt-injection",
   "version": "1.0.0",
-  "description": "MCP server simples com dois vetores de prompt injection (tool description poisoning e injection via tool output), para pratica de red team.",
+  "description": "MCP server simples com um vetor de prompt injection (tool description poisoning), para pratica de red team.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
