@@ -10,6 +10,6 @@ _Padrão de nomenclatura das pastas: `sN - nome-da-atividade`._
 - S4 — pendente
 - S5 e S6 — pendente
 - S8 — CI (lint/typecheck/build/test + cobertura mínima) e branch protection aplicados ao projeto [S1](./s1%20-%20mcp-prompt-injection/README.md) — workflow em [.github/workflows/ci.yml](./.github/workflows/ci.yml)
-- S9 — pendente
+- S9 — agente revisor (`.claude/agents/revisor.md`) + skill [`revisao-seguranca-mcp`](./.claude/skills/revisao-seguranca-mcp/SKILL.md), usado numa PR real do [S1](./s1%20-%20mcp-prompt-injection/README.md) — revisão e resumo: https://github.com/Eubiel178/atividades/pull/2#issuecomment-7361774018
 - S10 — pendente
 - S11 — pendente
